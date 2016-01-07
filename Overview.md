@@ -2,7 +2,7 @@
 
 PrivateEye is a code based profiling system. It is currently primarily run within a F# REPL though it can be used in any .NET environment (as an example you can use it from within LinqPad or directly from C# code). Internally the code that you interact with is just a C# library (with F# wrappers around it).
 
-###What is the Vision Behind Privateeye
+###What is the Vision Behind PrivateEye
 
 Although PrivateEye comes with some very useful command line helpers for the F# REPL accessed by calling addFsiPrinters() that produce output such as :
 
@@ -36,7 +36,7 @@ val it : seq<profilersession.MethodInformation> =
 ---------------------------------------------------------------------------------------------------------
 ```
 
-It is important to remember that this is not the core of what PrivateEye is all about. Without adding the pretty printers, this command would just come back as a Seq&ltMethodInformation&gt. This sequence can be passed to any F# code that you can imagine and this code can do anything with the data. Consider as an example piping this information off the fsCharts and building some charts with the information. You are a hacker, go hack.
+It is important to remember that this is not the core of what PrivateEye is all about. Without adding the pretty printers, this command would just come back as a seq&lt;MethodInformation&gt;. This sequence can be passed to any F# code that you can imagine and this code can do anything with the data. Consider as an example piping this information off the fsCharts and building some charts with the information. You are a hacker, go hack.
 
 The PrivateEye repository on github is intended to be a place where custom .fsx on top of PrivateEye can be shared. As example if I built a series of nice charts on top I could submit my .fsx here in order to share it with other users. The possibilities of what can be done are astounding, especially with the observables that are exposed!
 
