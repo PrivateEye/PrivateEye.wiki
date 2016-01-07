@@ -55,6 +55,9 @@ ip=[IP] | IP to connect to / listen on
 port=[NUM] | Port to connect to / listen on
 
 ####Enabling at startup
+
+Argument | Description
+------------ | -------------
 startenabled | Marks all tracking to be on from start Default (false)
 allocenabled | Marks alloc tracking to be on from start
 gcenabled | Marks gc tracking to be on from start
@@ -62,6 +65,9 @@ mtenabled | Marks method tracking to be on from start
 allocenabled | Marks exception tracking to be on from start
 	
 ####Debug
+
+Argument | Description
+------------ | -------------
 debugenterleave | Debugs method enter/leave
 debugallocs | Debugs allocations
 
