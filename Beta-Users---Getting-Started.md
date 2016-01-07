@@ -1,7 +1,3 @@
-**Installation on OSX/Ubuntu**
-```
-sudo ./package_install_profiler.sh
-```
 
 **Getting started**
 
