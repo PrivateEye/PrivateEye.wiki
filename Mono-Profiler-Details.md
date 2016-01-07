@@ -38,7 +38,7 @@ Argument | Description
 ------------ | -------------
 help | Shows a listing of the available arguments
 debug |Enables debug information
-no cache | By default the profiler will cache for a short period of time before sending thigns, this disables caching
+nocache | By default the profiler will cache for a short period of time before sending thigns, this disables caching
 nogettersetter | Getters and setters are often of little value when profiling. This disables the tracking of them in an optimized way.
 nodefaultfilter | By default the profiler will exclude System/Mono this option disables this filter
 samplems=[NUM] | Enables only one sample per ms period of a method. As example if set to 10 ms and a method is called 5000 times in that 10ms period only one sample will be sent.
