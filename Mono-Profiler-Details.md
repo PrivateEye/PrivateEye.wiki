@@ -10,7 +10,7 @@ To install the profiler you can run
 sudo ./package_install_profiler.sh
 ```
 
-This script will copy the file to /usr/local/lib. You can also copy the profiler directly to your MONO_HOME/lib folder.
+This script will copy the profiler binary to /usr/local/lib. You can also copy the profiler directly to your MONO_HOME/lib folder.
 
 If you are having issues with the profiler not being found you can set MONO_LOG_LEVEL=debug and mono will print information on load showing where it is attempting to load the profiler from.
 
