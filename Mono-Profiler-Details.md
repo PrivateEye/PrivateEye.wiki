@@ -33,15 +33,15 @@ There are many command line arguments for the profiler to change how it works an
 There are examples of some common usages after.
 
 ####General
-*help				 Shows a listing of the available arguments
-*debug              Enables debug information
-*nocache            By default the profiler will cache for a short period of time before sending thigns, this disables caching
-*nogettersetter     Getters and setters are often of little value when profiling. This disables the tracking of them in an optimized way.
-*nodefaultfilter    By default the profiler will exclude System/Mono this option disables this filter
-*samplems=[NUM]     Enables only one sample per ms period of a method. As example if set to 10 ms and a method is called 5000 times in that 10ms period only one sample will be sent.
-*exclude=[Ex/Ex/Ex] Things to exclude from profiling (note / separator) Mono would exclude everything that starts with Mono
-*include=[In/In/In] Things to include in profiling   (note / separator) Mono would exclude everything that starts with Mono
-*whatif             Return the effective settings and exit
++help				 Shows a listing of the available arguments
++debug              Enables debug information
++nocache            By default the profiler will cache for a short period of time before sending thigns, this disables caching
++nogettersetter     Getters and setters are often of little value when profiling. This disables the tracking of them in an optimized way.
++nodefaultfilter    By default the profiler will exclude System/Mono this option disables this filter
++samplems=[NUM]     Enables only one sample per ms period of a method. As example if set to 10 ms and a method is called 5000 times in that 10ms period only one sample will be sent.
++exclude=[Ex/Ex/Ex] Things to exclude from profiling (note / separator) Mono would exclude everything that starts with Mono
++include=[In/In/In] Things to include in profiling   (note / separator) Mono would exclude everything that starts with Mono
++whatif             Return the effective settings and exit
 
 ####Communications
 
