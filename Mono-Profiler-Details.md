@@ -48,20 +48,22 @@ what | Return the effective settings and exit
 
 ####Communications
 
-*mode=[MODE]        Whether the profiler should listen or connect MODE=connect,listen default is connect
-*ip=[IP]            IP to connect to / listen on
-*port=[NUM]         Port to connect to / listen on
+Argument | Description
+------------ | -------------
+mode=[MODE] | Whether the profiler should listen or connect MODE=connect,listen default is connect
+ip=[IP] | IP to connect to / listen on
+port=[NUM] | Port to connect to / listen on
 
 ####Enabling at startup
-*startenabled       Marks all tracking to be on from start Default (false)
-*allocenabled       Marks alloc tracking to be on from start
-*gcenabled          Marks gc tracking to be on from start
-*mtenabled          Marks method tracking to be on from start
-*allocenabled       Marks exception tracking to be on from start
+startenabled | Marks all tracking to be on from start Default (false)
+allocenabled | Marks alloc tracking to be on from start
+gcenabled | Marks gc tracking to be on from start
+mtenabled | Marks method tracking to be on from start
+allocenabled | Marks exception tracking to be on from start
 	
 ####Debug
-*debugenterleave*    Debugs method enter/leave
-*debugallocs*        Debugs allocations
+debugenterleave | Debugs method enter/leave
+debugallocs | Debugs allocations
 
 
 ###Examples
