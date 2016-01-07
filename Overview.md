@@ -1,6 +1,48 @@
 ###Overview
 
-PrivateEye is a code based profiling system. It is currently primarily run within a F# REPL though it can be used in any .NET environment (as an example you can use it from within LinqPad or directly from C# code). Internally the code that you interact with is just a C# library (with F# wrappers around it).
+PrivateEye is a code based profiling system. It is currently primarily run within a F# REPL though it can be used in any .NET environment (as an example you can use it from within LinqPad or directly from C# code). Internally the code that you interact with is just a C# library (with F# wrappers around it). 
+
+*Example Session*
+```
+> mostCalledMethods() |> Seq.take 5;;
+val it : seq<profilersession.MethodInformation> =
+
+---------------------------------------------------------------------------------------------------------
+|Name                             | Sampled| Total Time|  Allocs|    A. Size|  AAlloc|   AA. Size|Thrown|
+---------------------------------------------------------------------------------------------------------
+|get_Chars (int)                  | 2185584|  3050.5493|       0|    0 bytes|       0|    0 bytes|     0|
+|ToIndex (int)                    |  667673|   795.8825|       0|    0 bytes|       0|    0 bytes|     0|
+|AppendBufferPrimitive (byte,byte[|  423256|   586.8371|       0|    0 bytes|       0|    0 bytes|     0|
+|__icall_wrapper_mono_object_new_s|  254786|   895.9915|  254786|    15.38MB|  254786|    15.38MB|     0|
+|GetUnicodeCategory (char)        |  224037|   436.0236|       0|    0 bytes|       0|    0 bytes|     0|
+---------------------------------------------------------------------------------------------------------
+> mostAllocatedTypes() |> Seq.take 5;;
+val it : seq<profilersession.TypeInformation> =
+  --------------------------------------------------------------------------------
+|Name                                      |    Allocs|     Alloc Size|  Thrown|
+--------------------------------------------------------------------------------
+|System.Byte[]                             |     87342|        15.84MB|       0|
+|System.Char[]                             |      5849|         9.69MB|       0|
+|System.String                             |     66354|         8.47MB|       0|
+|.NodeData                                 |     11877|         1.63MB|       0|
+|System.Xml.XmlText                        |     37342|         1.42MB|       0|
+--------------------------------------------------------------------------------
+> mostAllocatedTypes() |> Seq.head;;
+val it : profilersession.TypeInformation =
+  Name: System.Byte[]
+Allocs:      87342		Size :         15.84MB
+Thrown:          0
+
+Allocated By:
+--------------------------------------------------------------------------------
+|            86235|System.Object System.Object:__icall_wrapper_mono_array_new_specific (intptr,int)|
+|               14|System.Void System.Reflection.Assembly:FillName (System.Reflection.Assembly,System.Reflection.AssemblyName)|
+|                1|System.Boolean System.ConsoleDriver:TtySetup (string,string,byte[]&,int*&)|
+|                1|System.Net.SocketAddress System.Net.Sockets.Socket:LocalEndPoint_internal (intptr,int,int&)|
+|             1084|System.Net.SocketAddress System.Net.Sockets.Socket:RemoteEndPoint_internal (intptr,int,int&)|
+|                7|System.Object System.Object:__icall_wrapper_mono_remoting_wrapper (intptr,intptr)|
+--------------------------------------------------------------------------------
+```
 
 ###What is the Vision Behind PrivateEye
 
