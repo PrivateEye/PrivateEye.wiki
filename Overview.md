@@ -48,13 +48,13 @@ PrivateEye currently supports two distinct modes of operation. The first where t
 ####Developer Profiling
 PrivateEye is a full featured profiler for profiling code in development. All of the behaviours you would typically expect from a profiler are supported 
 
--Method Call Tracking
--Method Call Timing
--Call Graph
--Allocation Analysis
--Dynamic Filtering
--Exception Tracking
--GC Tracking
+* Method Call Tracking
+* Method Call Timing
+* Call Graph
+* Allocation Analysis
+* Dynamic Filtering
+* Exception Tracking
+* Fine Grained GC Tracking
 
 All of this is exposed through a code based interface of a standard in memory model or very observables within the .NET/F# API.
 
