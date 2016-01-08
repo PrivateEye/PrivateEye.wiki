@@ -1,6 +1,6 @@
 ###Installation
 
-Download the package and unzip it locally. In the package there are two scripts (launchapp64.cmd and launchapp64.cmd). You can use either of these scripts to load the profiler with an executable.
+Download the package and unzip it locally. In the package there are two scripts (launchapp64.cmd and launchapp32.cmd). You can use either of these scripts to load the profiler with an executable.
 
 Alternatively you can do yourself what these scripts do. In windows the setting of a profiler is handled through environment variables. The scripts simply set these environment variables for you.
 
