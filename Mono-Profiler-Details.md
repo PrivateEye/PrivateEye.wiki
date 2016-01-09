@@ -62,7 +62,7 @@ startenabled | Marks all tracking to be on from start Default (false)
 allocenabled | Marks alloc tracking to be on from start
 gcenabled | Marks gc tracking to be on from start
 mtenabled | Marks method tracking to be on from start
-allocenabled | Marks exception tracking to be on from start
+excenabled | Marks exception tracking to be on from start
 	
 ####Debug
 
