@@ -19,9 +19,9 @@ val it : unit = ()
 
 Your profiler is now up and listening. Now you can run the application that you would like to profile. In this case I will use a ready made example due to its simplicity; EventStore.
 
-`mono --profile=peye bin/clusternode/EventStore.ClusterNode.exe`
+`mono --profile=peye:mode=connect,startenabled bin/clusternode/EventStore.ClusterNode.exe`
 
-Note in this case I am using mono. Running the windows profiler is slightly different but instructions are included in the release documents.
+Note in this case I am using mono. Running the windows profiler is slightly different but instructions are included in the release documents. Also note the startenabled command line option, this will start the profiler with all messages turned on. If you do not include this you can also selectively turn on different message types using enableAllocationTracking() etc.
 
 Now we can try to get some information out of the system.
 
