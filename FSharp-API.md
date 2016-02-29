@@ -42,11 +42,76 @@ val it : seq<profilersession.MethodInformation> =
 --------------------------------------------------------------------------------
 ```
 
+### connectTo(endPoint : IPEndPoint)
+
+Connects to a listening profiler located at endPoint. You should see the TCP connection be accepted after.
+
+### startListenning()
+
+Begins listening on the default IP/Port (127.0.0.1:4444) for incoming connections from a profiler.
+
+### startListenningOn(endPoint : IPEndPoint)
+
+Begins listening on the IP/Port provided in the endpoint for incoming connections.
+
 ### profilerStats()
 
 Returns statistics on the profiler including how many messages and of what type have been processed.
 
+### getFilters()
+
+Returns the effective filters for the profiler you are connected to.
+
 ## Control Methods
+
+### addIncludeFilter(x : string) 
+
+Adds an include filter dynamically to the connected profiler instance. The string supports regexps
+
+### removeIncludeFilter(x : string) 
+
+Removes an include filter dynamically to the connected profiler instance. The string supports regexps
+
+### addExcludeFilter(x : string) 
+
+Adds an exclude filter dynamically to the connected profiler instance. The string supports regexps 
+
+### removeExcludeFilter(x : string) 
+
+Removes an exclude filter dynamically to the connected profiler instance. The string supports regexps
+
+### enableGCTracking() 
+
+Enables the tracking of garbage collection events on the connected profiler instance. OnGCStarted/Ended/Completed need this enabled to operate.
+
+### disableGCTracking() 
+
+Disables the tracking of garbage collections events on the connected profiler instance
+
+### enableAllocationTracking() 
+
+Enables the tracking of allocations on the connected profiler instance. onAllocation() as well as the aggregated information about method allocations need this to work.
+
+### disableAllocationTracking() 
+
+Enables the tracking of allocations on the connected profiler instance.
+
+### enableMethodTracking() 
+
+Enables the tracking of fine grained method events on the connected profiler instance. onMethodCalled() and the data abbout method calls need this enabled in order to work.
+
+### disableMethodTracking()
+
+Enables the tracking of fine grained method events on the connected profiler instance
+
+### enableExceptionTracking()
+
+Enables the tracking of Exception events on the connected profiler instance
+
+### disableExceptionTracking()
+
+Disables the tracking of Exception events on the connected profiler instance.
+
 
 ## Queries
 
@@ -87,4 +152,3 @@ Returns an observable for when a method is left (affected by filtering)
 ### onMethodCalled()
 
 Returns an observable representing when a method is called. This observable is triggered on the leave of a method and includes the duration of the method call.
-
