@@ -139,6 +139,18 @@ Returns an observable for when an allocation occurs
 
 Returns an observable for when an Exception occurs
 
+### onGCStart()
+
+Returns an observable for when garbage collection starts
+
+### onGCEnd()
+
+Returns an observable for when garbage collection ends
+
+### onGCCompleted()
+
+Returns an observable for when garbage collection ends tying it back to when it started (providing times). If there was no start this observable will not be raised.
+
 ### onMethodEnter()
 
 Returns an observable for when a method is entered (affected by filtering)
