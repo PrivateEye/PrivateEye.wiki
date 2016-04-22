@@ -159,8 +159,6 @@ Returns an observable for when a method is entered (affected by filtering)
 
 Returns an observable for when a method is left (affected by filtering)
 
-
-
 ### onMethodCalled()
 
 Returns an observable representing when a method is called. This observable is triggered on the leave of a method and includes the duration of the method call.
