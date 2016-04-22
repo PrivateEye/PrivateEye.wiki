@@ -58,7 +58,7 @@ port=[NUM] | Port to connect to / listen on
 
 Argument | Description
 ------------ | -------------
-startenabled | Marks all tracking to be on from start Default (false)
+disableall | Marks all tracking to be off from start Default (false)
 allocenabled | Marks alloc tracking to be on from start
 gcenabled | Marks gc tracking to be on from start
 mtenabled | Marks method tracking to be on from start
