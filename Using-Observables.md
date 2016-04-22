@@ -36,7 +36,7 @@ GC occurred gen 0 time 13.252300
 GC occurred gen 0 time 4.938100
 ```
 
-Here we are just writing to the console but we could just as easily be updating an in memory model, taking a histogram, updating a dashboard, or even updating a live chart using the same technique.
+Here we are just writing to the console but we could just as easily be updating an in memory model, taking a histogram, updating a dashboard, or even updating a live chart using the same technique. Note that when using record/replay you can replay multiple times, the observables will be called on every replay. This allows you to deterministically replay a given session many times while making changes to your observables.
 
 There are many observables available in PrivateEye. Here is the full list, see the API guide for more information on the parameters that get passed on invocation.
 
