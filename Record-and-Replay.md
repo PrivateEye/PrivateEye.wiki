@@ -34,9 +34,9 @@ val it : seq<PrivateEye.Bridge.profilersession.MethodInformation> =
 ---------------------------------------------------------------------------------------------------------
 ```
 
-Note that since startRecording() was run there is no data in our session.
+*Note that since startRecording() was run there is no data in our session.*
 
-Warning: Recording can make very large files. Even only a minute or two of information can easily be in the 10s of GB of data.
+**Warning: Recording can make very large files. Even only a minute or two of information can easily be in the 10s of GB of data.**
 
 After recording we can see that the file was created
 
