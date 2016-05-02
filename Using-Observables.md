@@ -43,11 +43,11 @@ There are many observables available in PrivateEye. Here is the full list, see t
 
 ## Observables
 
-### onAllocation() ObjectAllocatedEventArgs
+### onAllocation() 
 
 Returns an observable for when an allocation occurs
 
-#### Argument
+#### Argument ObjectAllocatedEventArgs
 
 Property | Description
 ------------ | -------------
