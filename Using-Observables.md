@@ -43,7 +43,7 @@ There are many observables available in PrivateEye. Here is the full list, see t
 
 ## Observables
 
-### onAllocation()
+### onAllocation() ObjectAllocatedEventArgs
 
 Returns an observable for when an allocation occurs
 
@@ -61,7 +61,7 @@ CallId|The id of the instance of the call that made the allocation
 
 Returns an observable for when an Exception occurs
 
-#### Argument
+#### Argument ExceptionThrownEventArgs
 
 Property | Description
 ------------ | -------------
@@ -73,7 +73,7 @@ Time|The time the exception was thrown
 
 Returns an observable for when garbage collection starts
 
-#### Argument
+#### Argument GCEventArgs
 
 Property | Description
 ------------ | -------------
@@ -84,7 +84,7 @@ Generation|The generation being collected
 
 Returns an observable for when garbage collection ends
 
-#### Argument
+#### Argument GCEventArgs
 
 Property | Description
 ------------ | -------------
@@ -96,7 +96,7 @@ Generation|The generation being collected
 
 Returns an observable for when garbage collection ends tying it back to when it started (providing times). If there was no start this observable will not be raised.
 
-#### Argument
+#### Argument GCCompletedEventArgs
 
 Property | Description
 ------------ | -------------
@@ -110,7 +110,7 @@ TimeSpan|A TimeSpan representing the time in collection
 
 Returns an observable for when a method is entered (affected by filtering)
 
-#### Argument
+#### Argument MethodEnterEventArgs
 
 Property | Description
 ------------ | -------------
@@ -124,7 +124,7 @@ CallId|A unique identifier representing this instance of the call
 
 Returns an observable for when a method is left (affected by filtering)
 
-#### Argument
+#### Argument MethodLeaveEventArgs
 
 Property | Description
 ------------ | -------------
@@ -137,7 +137,7 @@ CallId|A unique identifier representing this instance of the call
 Returns an observable representing when a method is called. This observable is triggered on the leave of a method and includes the duration of the method call.
 
 
-#### Argument
+#### Argument MethodCalledEventArgs
 
 Property | Description
 ------------ | -------------
