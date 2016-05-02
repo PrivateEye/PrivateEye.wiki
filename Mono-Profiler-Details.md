@@ -37,7 +37,6 @@ There are examples of some common usages after.
 Argument | Description
 ------------ | -------------
 help | Shows a listing of the available arguments
-debug |Enables debug information
 nocache | By default the profiler will cache for a short period of time before sending thigns, this disables caching
 nogettersetter | Getters and setters are often of little value when profiling. This disables the tracking of them in an optimized way.
 nodefaultfilter | By default the profiler will exclude System/Mono this option disables this filter
@@ -68,8 +67,9 @@ excenabled | Marks exception tracking to be on from start
 
 Argument | Description
 ------------ | -------------
-debugenterleave | Debugs method enter/leave
+debug |Enables debug information
 debugallocs | Debugs allocations
+debugenterleave | Debugs method enter/leave
 
 
 ###Examples
