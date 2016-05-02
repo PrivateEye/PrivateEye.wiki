@@ -1,3 +1,4 @@
+
 While the query model in memory allowing you to execute common queries against the profiling session is useful there will arise times where you want to see something that is not provided in the profiling session model. There are also many cases where you are interested in a series of things happening not just a flat model of what happened. For both of these reasons PrivateEye also provides a reactive model provided via observables.
 
 To start let's connect an application to our REPL instance.
@@ -46,30 +47,103 @@ There are many observables available in PrivateEye. Here is the full list, see t
 
 Returns an observable for when an allocation occurs
 
+#### Argument
+
+Property | Description
+------------ | -------------
+Method|A MethodInformation pointing to the method
+Type|A TypeInformation pointing to the type of the allocation
+Time|The time of the allocation
+Stack|An array of StackEntry representing the stack
+CallId|The id of the instance of the call that made the allocation
+
 ### onException() 
 
 Returns an observable for when an Exception occurs
+
+#### Argument
+
+Property | Description
+------------ | -------------
+Method|A MethodInformation pointing to the method
+Type|A TypeInformation pointing to the type of the allocation
+Time|The time the exception was thrown
 
 ### onGCStart()
 
 Returns an observable for when garbage collection starts
 
+#### Argument
+
+Property | Description
+------------ | -------------
+Time|The time the GC started
+Generation|The generation being collected
+
 ### onGCEnd()
 
 Returns an observable for when garbage collection ends
+
+#### Argument
+
+Property | Description
+------------ | -------------
+Time|The time the GC ended
+Generation|The generation being collected
+
 
 ### onGCCompleted()
 
 Returns an observable for when garbage collection ends tying it back to when it started (providing times). If there was no start this observable will not be raised.
 
+#### Argument
+
+Property | Description
+------------ | -------------
+TimeStart|The time the GC started
+TimeEnd|The time the GC ended
+Generation|The generation being collected
+TimeSpan|A TimeSpan representing the time in collection
+
+
 ### onMethodEnter()
 
 Returns an observable for when a method is entered (affected by filtering)
+
+#### Argument
+
+Property | Description
+------------ | -------------
+Caller|A MethodInformation of the calling method
+Method|A MethodInnformation of the called method
+Time|The time the call
+CallId|A unique identifier representing this instance of the call
+
 
 ### onMethodLeave()
 
 Returns an observable for when a method is left (affected by filtering)
 
+#### Argument
+
+Property | Description
+------------ | -------------
+Method|A MethodInnformation of the called method
+Time|The time the call
+CallId|A unique identifier representing this instance of the call
+
 ### onMethodCalled()
 
 Returns an observable representing when a method is called. This observable is triggered on the leave of a method and includes the duration of the method call.
+
+
+#### Argument
+
+Property | Description
+------------ | -------------
+Memthod|A MethodInnformation of the called method
+Time|The time the call
+TimeIn|The duration of the call
+TimeSpan|A TimeSpan representing the duration of the call
+CallId|A unique identifier representing this instance of the call
+
