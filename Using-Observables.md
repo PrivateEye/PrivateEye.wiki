@@ -41,6 +41,10 @@ Here we are just writing to the console but we could just as easily be updating 
 
 There are many observables available in PrivateEye. Here is the full list, see the API guide for more information on the parameters that get passed on invocation.
 
+### Method Call Instances
+
+If you look below at MethodEnter/Leave/Completed and Allocation you will notice that all include a CallId. The CallId is a unique identifier that is associated to an instance of a method call. This can be very useful for correlating things back to a unique instance of a method call. 
+
 ## Observables
 
 ### onAllocation() 
@@ -146,4 +150,3 @@ Time|The time the call
 TimeIn|The duration of the call
 TimeSpan|A TimeSpan representing the duration of the call
 CallId|A unique identifier representing this instance of the call
-
