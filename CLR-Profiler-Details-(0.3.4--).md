@@ -10,9 +10,9 @@ set COR_PROFILER={D51126CE-1443-42ED-8FD6-B4D32C466292}
 set COR_PROFILER_PATH=%~dp0x64\PrivateEye.Profiler.dll
 ```
 
-More about what environment variables are provided later.
+More info about environment variables is provided later.
 
-Note there are two versions of the profiler (32bit vs 64bit) depending which architecture you are using the environment variables that need to be set are slightly different. For 32 bit:
+Note there are two versions of the profiler (32bit vs 64bit). The environment variables that need to be set are slightly different for each architecture. For 32 bit:
 
 ```
 set COR_ENABLE_PROFILING=1
@@ -24,11 +24,11 @@ set COR_PROFILER_PATH=%~dp0Win32\PrivateEye.Profiler.dll
 ###Profiling an IIS Application
 ###Arguments
 
-The CLR profiler now uses yml file to load all the configuration settings. By default the profiler will use the profiler.yml file that exists alongside the profiler DLL. This can be overridden using the environment variable PRIVATEEYE_PROFILER_CONFIG to point to a new config file e.g.
+The CLR profiler uses a yml file to load its configuration settings. By default the profiler will use the profiler.yml file that exists alongside the profiler DLL. You can use the environment variable PRIVATEEYE_PROFILER_CONFIG to point to a different config file e.g.
 
-    set PRIVATEEYE_PROFILER_CONFIG=c:\my_path\my_custom.yml
+    `set PRIVATEEYE_PROFILER_CONFIG=c:\my_path\my_custom.yml`
 
-The default supplied configuration is; if supplying your own configuration file you may omit entries as defaults (as described) are available for all top-level entries.
+The default supplied configuration is below. If you use your own configuration file you may omit entries, as defaults (described) are available for all top-level entries.
 
     # By default the profiler will use the profiler.yml file that exists alongside
     #   the profiler DLL. This can be overridden using the environment variable
