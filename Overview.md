@@ -98,7 +98,7 @@ PrivateEye is a full featured profiler for profiling code in development. All of
 * Exception Tracking
 * Fine Grained GC Tracking
 
-All of this is exposed through a code based interface of a standard in-memory model or very observables within the .NET/F# API.
+All of this is exposed through a code based interface of a standard in-memory model or observables within the .NET/F# API.
 
 ####Production Profiling
 PrivateEye is also a production profiling system. Have you ever had a production issue that would only show up intermittently and only in production? This is the use case we are aiming for. In this mode PrivateEye will stay dormant (doing only small amounts of work) until someone connects to the production instance to start profiling the production instance. At the time of writing the cost for most applications to have the profiler running is < 5%.
