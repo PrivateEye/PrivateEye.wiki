@@ -1,13 +1,13 @@
 
 **Getting started**
 
-To start with run fsi (or any fsharp interactive instance, sublime etc) with the following command line. 
+To begin, run fsi and load privateeye with the following command line (or any fsharp interactive instance, sublime etc). 
 
 ```
 fsi.exe --load:privateeye.fsx
 ```
 
-in your interactive environment then type:
+Next, get your profiler up and listening. In your interactive environment now type:
 
 ```
 > open PrivateEye.Bridge;;
@@ -17,11 +17,12 @@ Segments count: 1, buffers count: 16, should be when full: 16
 val it : unit = ()
 ```
 
-Your profiler is now up and listening. Now you can run the application that you would like to profile. In this case I will use a ready made example due to its simplicity; EventStore.
+Now you can run the application that you would like to profile. In the following case I will use mono, to start a ready made example application, EventStore. You could choose a different application.
 
 `mono --profile=peye:mode=connect,startenabled bin/clusternode/EventStore.ClusterNode.exe`
 
-Note in this case I am using mono. Running the windows profiler is slightly different but instructions are included in the release documents. Also note the startenabled command line option, this will start the profiler with all messages turned on. If you do not include this you can also selectively turn on different message types using enableAllocationTracking() etc.
+[Note that running the windows profiler is slightly different. iInstructions are in the release document 'windows_readme.txt']
+Using the startenabled command line option will start the profiler with all messages turned on. To selectively turn on different message types use enableAllocationTracking() etc.
 
 Now we can try to get some information out of the system.
 
@@ -34,14 +35,14 @@ val it : seq<profilersession.MethodInformation> =
      PrivateEye.Bridge.profilersession.MethodInformation;
      PrivateEye.Bridge.profilersession.MethodInformation; ...]
 ```
-Let's me know that we have a sequence of MethodInformation. This is not however that useful to interact with. To make it more useful let's try adding some default printers.
+This lets me know that we have a sequence of MethodInformation. That's not very useful to interact with, so let's try adding some default printers.
 
 ```
 addFsiPrinters();;
 val it : unit = ()
 ```
 
-Now let's try mostCalledMethods again. OUCH that was a lot of data. Of course what is being returned from mostCalledMethods is just a Seq so we can further play with it.
+Now let's try mostCalledMethods again. OUCH that was a lot of data. Of course what is being returned from mostCalledMethods is just a Seq so we can further play with it. We'll take the top 10 elements (you may need fewer, or more).
 
 ```
 > mostCalledMethods() |> Seq.take 10;;
@@ -65,7 +66,7 @@ val it : seq<profilersession.MethodInformation> =
 
 We can see which are the most called methods. Of course we could also pipe this to Seq.filter, to a chart, or to a CSV file if we wanted. Try running it again: the numbers update in real time.
 
-To see all the information available on a MethodInformation let's try looking at just one.
+To see all the information available in a MethodInformation let's try looking at just one, using some different methods.
 
 ```
 > mostTimeMethods() |> Seq.head;;
@@ -85,11 +86,10 @@ Called From:
 --------------------------------------------------------------------------------
 ```
 
-As you can see here you can see the number of times it was called. The number of tail calls made. The number of allocations and the total size of the allocations. Time in and Time Under are the time spent in this method vs the time spent under this method (methods it calls).
+Here you can see the number of times it was called, the number of tail calls made, the number of allocations and the total size of the allocations. `Time` is the time spent in this method whereas `Under` is the time spent under this method (methods it calls).
+Below that you can see which methods this method has called and how many times. You can also see where this method is called from and how many times. Note that for each MethodInformation this represents the entire runtime call graph.
 
-Under this you can see what methods this method has called and how many times. You can also see where this method is called from and how many times. Note that with all the MethodInformations this represents the entire runtime call graph.
-
-You can also get information about types.
+You can also get information about Types.
 
 ```
 > mostAllocatedTypes() |> Seq.take 10;;
@@ -110,7 +110,7 @@ val it : seq<profilersession.TypeInformation> =
 --------------------------------------------------------------------------------
 ```
 
-Another method you may be interested in mostThrownTypes here. Note these represent any throw. We can also look at a single one of these to see more information on individual items. Let's avoid String as that one is probably huge! :)
+Another method you may be interested in is mostThrownTypes. Note these represent any throw. Again, we can also look at a single one of these to see more information on an individual item. Let's avoid String as that one is probably huge! :)
 
 ```
 > mostAllocatedTypes() |> Seq.take 5 |> Seq.last;;
@@ -128,15 +128,22 @@ Allocated By:
 --------------------------------------------------------------------------------
 ```
 
-Here we can see that byte[] has been allocated 626 times for about 784kb of space. We can also see where each of those allocations happened. Note that we are currently running with no excludes so often we see things internal to the runtime itself.
+Here we can see that byte[] has been allocated 626 times for about 784kb of space. We can also see where each of those allocations happened. Note that we are currently running with no excludes so we also see things internal to the runtime itself.
 
 
-Of course there are some other more interesting things that you can do. I will show this command but I highly recommend you don't run it if you care about your instance of fsi.
+Of course there are some other more interesting things that you can do. I will show this command but I highly recommend you _don't_ run it if you care about your instance of fsi.
 
 ```
 onAllocation() |> Observable.subscribe(fun x -> printfn "Alloc %s" x.Method.Name)
 ```
 
-Did you run it? Sorry about that. But PrivateEye also supports real time observables of most things happening in the process you are profiling. This can allow for doing some pretty cool stuff with real time updating charts / looking for patterns etc.
+Did you run it? Sorry about that. 
 
-Now the last thing to do is to exit your hopefully still working fsi and edit private.fsx. I know the printing we saw above is cool but its not really the point. The point is its only a few hundred lines of code that act as a template for how you can do anything yourself! We are getting ready to put up a contrib repository and we hope to see lots of privateeye.fsxs say one with fscharts, another with deedle, maybe even a cool real time dashboard. The data is all there; you are a hacker; hack.
+PrivateEye also supports real time observables of most things happening in the process you are profiling. This can allow for doing some pretty cool stuff with real time updating charts / looking for patterns etc.
+
+Now the last thing to do is to exit your (hopefully still working) fsi and edit privateeye.fsx.
+```
+#quit;;
+```
+
+I know the printing we saw above is cool but it's not really the point. The point is privateeye.fsx is only a few hundred lines of code that act as a template for how you can do anything yourself using the profile interface! We are getting ready to put up a contrib repository and we hope to see lots of privateeye.fsx files say one with fscharts, another with deedle, maybe even a cool real-time dashboard. The data is all there; you are a hacker; hack.
