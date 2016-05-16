@@ -12,7 +12,7 @@ set COR_PROFILER_PATH=%~dp0x64\PrivateEye.Profiler.dll
 
 More info about environment variables is provided later.
 
-Note there are two versions of the profiler (32bit vs 64bit). The environment variables that need to be set are slightly different for each architecture. For 32 bit:
+Note there are two versions of the profiler (32 bit vs 64 bit). The environment variables that need to be set are slightly different for each architecture. For 32 bit:
 
 ```
 set COR_ENABLE_PROFILING=1
