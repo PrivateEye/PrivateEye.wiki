@@ -1,8 +1,8 @@
 PrivateEye supports two modes of connection between the profiler and the back end code. Before going into them it's important to note that the two methods are largely focused on two separate use cases.
 
-The first method is to have the profiler connect to the back end that is in listening mode. This is primarily focused on the use case of a developer profiling code on their workstation. If the back end is already in listening mode the profiler will profile everything that happens, this allows for a full profile even of an application that runs only for a few hundred ms and exits.
+The first method has the profiler connect to the back end that is in listening mode. The primary use case is a developer profiling code on their workstation. If the back end is already in listening mode the profiler will profile everything that happens, this allows for a full profile even of an application that runs only for a few hundred ms and exits.
 
-The second method is to have the profiler in listen mode and to have the back end connect to it. This mechanism is primarily focused on profiling code that is running in production. The profiler will come up in listen mode and at a later point a developer may connect to it to see what is happening at that point in time on a production server.
+The second method has the profiler in listen mode and to have the back end connect to it. The primary use is profiling code running in production. The profiler will come up in listen mode and at a later point a developer may connect to it to see what is happening at that point in time on a production server.
 
 ##Connect Mode
 
@@ -62,4 +62,4 @@ Received identification Mono PrivateEye v0.4.0 Process Id 3519 Commercial: True
 val it : unit = ()
 ```
 
-*Note that in listen mode you have to dynamically turn on profiler features using methods such as enableAllocationTracking - this is to limit the amount of overhead on a production system when connecting*
+*Note that in listen mode you have to dynamically turn on profiler features using methods such as enableAllocationTracking - this is to limit the overhead on a production system when connecting*
