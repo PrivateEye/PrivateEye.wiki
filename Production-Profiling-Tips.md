@@ -8,7 +8,7 @@ If you are on a typical web application that is IO bound and servicing only a fe
 
 A commonly asked question is "How much does profiling cost?" It depends greatly on what you are trying to measure!
 
-PrivateEye offers many ways of filtering information at a very fine grained level that can be used to help limit the weight of our "touch" on the production application.
+PrivateEye offers many ways of filtering information at a very fine-grained level that can be used to help limit the weight of our "touch" on the production application.
 
 ###Filter Everything
 
