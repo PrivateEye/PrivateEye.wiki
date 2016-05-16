@@ -110,12 +110,6 @@ mono --profile=peye:mode=connect,ip=127.0.0.1,port=4444,startenabled hello.exe
 mono --profile=peye:mode=connect,ip=127.0.0.1,port=4444,nodefaultfilter hello.exe
 ```
 
-*Run profiler in connect mode profiling everything*
-
-```
-mono --profile=peye:mode=connect,ip=127.0.0.1,port=4444,nodefaultfilter hello.exe
-```
-
 *Run profiler in listen mode profiling only my code*
 
 ```
