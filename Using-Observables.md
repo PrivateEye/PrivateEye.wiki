@@ -119,7 +119,7 @@ Returns an observable for when a method is entered (affected by filtering)
 Property | Description
 ------------ | -------------
 Caller|A MethodInformation of the calling method
-Method|A MethodInnformation of the called method
+Method|A MethodInformation of the called method
 Time|The time the call
 CallId|A unique identifier representing this instance of the call
 
