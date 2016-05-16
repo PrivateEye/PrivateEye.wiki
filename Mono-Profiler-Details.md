@@ -37,7 +37,7 @@ Some examples of common usage are further down.
 Argument | Description
 ------------ | -------------
 help | Shows a listing of the available arguments.
-nocache | By default the profiler will cache for a short period of time before sending things, this disables caching
+nocache | By default the profiler will cache for a short period of time before sending things. This disables that caching.
 nogettersetter | Disables tracking of getters and setters in an optimized way. These are often of little value when profiling.
 nodefaultfilter | By default the profiler will exclude System/Mono. This option disables the default filter.
 samplems=[NUM] | Enables only one sample per ms period of a method. e.g. if set to 10 ms and a method is called 5000 times in that 10ms period, only one sample will be sent.
