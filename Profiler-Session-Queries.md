@@ -1,5 +1,5 @@
 
-PrivateEye provides an in memory model that covers many of the most common queries developers want to use against a process. Queries such as which methods were called the most, which types have been allocated the most, or which methods call a given method (you can also always build your own by hooking into observables). In this document we will look at the helper query methods that are provided and how they may be used in a typical profiling session. 
+PrivateEye provides an in-memory model that covers many of the most common queries developers want to use against a process. Queries such as which methods were called the most, which types have been allocated the most, or which methods call a given method (you can also always build your own by hooking into observables). In this document we will look at the helper query methods that are provided and how they may be used in a typical profiling session. 
 
 First let's start listening and start up the application we wish to research in connect mode.
 
@@ -31,7 +31,7 @@ val it : seq<PrivateEye.Bridge.profilersession.TypeInformation> =
      PrivateEye.Bridge.profilersession.TypeInformation; ...]
 ```
 
-This is not very useful for an interactive session but it let's us know that the return value is a seq<TypeInformation>. Type information has the following properties associated with it.
+This is not very useful for an interactive session but it lets us know that the return value is a seq<TypeInformation>. Type information has the following properties associated with it.
 
 Property | Description
 ------------ | -------------
@@ -41,7 +41,9 @@ AllocatedCount|How many times this type has been allocated
 AllocatedSize|Overall size of allocations
 
 
-There are also two methods on TypeInformation GetAllocatedBy and GetEffectiveAllocatedBy. These return a Seq<MethodAllocationInformation> that represent the methods that have directly (AllocatedBy) or indirectly (EffectiveAllocatedBy) allocated this type. MethodAllocationInformation includes the following
+There are also two methods on TypeInformation - `GetAllocatedBy` and `GetEffectiveAllocatedBy`. These return a Seq<MethodAllocationInformation> that represent the methods that have directly (AllocatedBy) or indirectly (EffectiveAllocatedBy) allocated this type.
+
+MethodAllocationInformation includes the following
 
 Property | Description
 ------------ | -------------
@@ -49,7 +51,7 @@ Method|A link the to MethodInformation of the allocating method
 AllocationCount|How many times this method allocated this type
 AllocationSize|The size of the allocations of this type
 
-If you are just using an interactive session though you may prefer just to use the custom pretty printers that come with PrivateEye. To do this just run addFsiPrinters(). Our return value is just a Seq so we can pipe it to other things as well.
+If you are using an interactive session you may prefer to use the custom pretty printers that come with PrivateEye. To do this just run addFsiPrinters(). Our return value is just a Seq so we can pipe it to other things as well.
 
 ```code
 > addFsiPrinters();;
@@ -98,7 +100,7 @@ Method | Description
 mostThrownTypes | Types ordered by thrown 
 mostAllocatedTypes | Types ordered by allocation size
 
-Another common question to look at is in method calls. Which methods have been called the most? Which methods allocated the most? Which methods are throwing exceptions? This information is also available. To start let's look at mostCalledMethods.
+Another common question to look at is in-method calls. Which methods have been called the most? Which methods allocated the most? Which methods are throwing exceptions? This information is also available. To start let's look at mostCalledMethods.
 
 ```code
 - mostCalledMethods();;
@@ -122,7 +124,7 @@ val it : seq<PrivateEye.Bridge.profilersession.MethodInformation> =
         CallsToCount = 1UL;}; ...]
 ```
 
-mostCalledMethods returns a seq<MethodInformation>. Method information contains information that the profiler has tracked about method calls including:
+mostCalledMethods returns a seq<MethodInformation>. MethodInformation contains information that the profiler has tracked about method calls including:
 
 Property | Description
 ------------ | -------------
@@ -139,9 +141,9 @@ AllocatedCount | The number of types this method has allocated
 CallsToCount | The number of methods this method calls
 CalledFromCount | The number of methods that call this method
 
-There are also three method calls on MethodInformation GetAllocated, GetCallsTo, and GetCallsFrom. GetAllocated returns the types and counts of the objects this method has allocated.
+There are also three method calls on MethodInformation: GetAllocated, GetCallsTo, and GetCallsFrom. GetAllocated returns the types and counts of the objects this method has allocated.
 
-GetCallsFrom and GetCalls to represent counts of where this method has been called from or calls to. Both return MethodCallInfo which contains the following:
+GetCallsFrom and GetCallsTo represent counts of where this method has been called from or calls to. Both return MethodCallInfo which contains the following:
 
 Property | Description
 ------------ | -------------
