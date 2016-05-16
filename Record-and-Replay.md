@@ -11,9 +11,9 @@ val it : unit = ()
 
 When recording, recording must be started *before* the connection is made for the session. This is due to a partial session not being replayable. If you already have a connection you must disconnect it before you can record.
 
-There are two ways of recording. startRecording will just record the session. startRecodingInteractive will record and also process the information while recording. If you for instance just run startRecording() you will not be able to while the recording is running execute queries such as mostCalledMethods. If you want to also issue queries while recording then use startRecordingInteractive(). You can still issue commands such as changing filters in either mode. 
+There are two ways of recording. startRecording will just record the session. startRecordingInteractive will record and also process the information while recording. If you for instance just run startRecording() you will not be able to execute queries such as mostCalledMethods() while the recording is running. If you want to also issue queries while recording then use startRecordingInteractive(). You can still issue commands such as changing filters in either mode. 
 
-The simple recording is also much faster than running in any form of interactive mode. If you want to lighten your touch in profiling something in production taking a recording then analyzing it offline after is often a good strategy.
+The simple recording is also much faster than running in any form of interactive mode. If you want to lighten your touch while profiling in production, taking a recording then analyzing it offline after is often a good strategy.
 
 Now let's start our thing to record:
 
@@ -76,7 +76,7 @@ Replay completed.
 - 
 ```
 
-Now that the session has been replayed you can access your query model as normal. As example
+Now that the session has been replayed you can access your query model as normal. As an example
 
 ```code
 > mostCalledMethods() |> Seq.take 5;; 
@@ -93,7 +93,7 @@ val it : seq<PrivateEye.Bridge.profilersession.MethodInformation> =
 ---------------------------------------------------------------------------------------------------------
 ```
 
-At any time you can also replay the session a second time if you want.
+At any time you can also replay the session another time if you want.
 
 ```code
 > resetSession();;
