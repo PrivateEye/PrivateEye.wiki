@@ -23,7 +23,7 @@ Both ExceptionTracking and GCTracking can be enabled on most environments with l
 
 ###Measure First
 
-As with anything you should always measure in a controlled environment first to get a rough idea of how turning on certain settings may affect your production environment. Every production environment is different and every application has different needs. There is no way to know up front how things may affect your given scenario, much better to have experimented in a lab environment with simulated load than to have angry customers!
+It is recommended to always measure in a controlled environment first to get a rough idea of how turning on certain settings may affect your production environment. Every production environment is different and every application has different needs. There is no way to know up front how things may affect your given scenario, much better to have experimented in a lab environment with simulated load than to have angry customers!
 
 ###Method Filtering
 
