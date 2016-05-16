@@ -1,4 +1,4 @@
-PrivateEye supports two modes of connection between the profiler and the back end code. Before going into them its important to note that the two methods are largely focused on two separate use cases.
+PrivateEye supports two modes of connection between the profiler and the back end code. Before going into them it's important to note that the two methods are largely focused on two separate use cases.
 
 The first method is to have the profiler connect to the back end that is in listening mode. This is primarily focused on the use case of a developer profiling code on their workstation. If the back end is already in listening mode the profiler will profile everything that happens, this allows for a full profile even of an application that runs only for a few hundred ms and exits.
 
@@ -39,11 +39,11 @@ You can also run the profiler on one machine and have it connect to another mach
 
 ##Listen Mode
 
-In listen mode the profiler will listen for incoming connections from the back end. The main use case for this mechanism is to bring up the profiler in "silent" mode in production at a low cost. Later if a problem begins happening in production you can on demand connect a REPL to the production system and dynamically turn on and off features of the profiler to diagnose the issue.
+In listen mode the profiler will listen for incoming connections from the back end. The main use case for this mechanism is to bring up the profiler in "silent" mode in production at a low cost. Later if a problem begins happening in production you can on demand connect a REPL to the production system and dynamically turn profiler features on and off in order to diagnose the issue.
 
 *Note that listen mode is only available in the commercial version.*
 
-For the profiler please see the Profiler Details document for the profiler you are using as the varying profilers have different ways of specifying arguments.
+Please see the Profiler Details document for the profiler you are using, as the varying profilers have different ways of specifying arguments.
 
 To connect to a profiler that is running in listen mode from the back end you use the connectTo(IPEndPoint) method.
 
@@ -51,7 +51,7 @@ To connect to a profiler that is running in listen mode from the back end you us
 /opt/mono/bin/mono --profile=peye:mode=listen bin/clusternode/EventStore.ClusterNode.exe
 ```
 
-Later you can then connect to the profiler
+Later you can connect to the profiler:
 
 ```code
 > open System.Net;;  
@@ -62,4 +62,4 @@ Received identification Mono PrivateEye v0.4.0 Process Id 3519 Commercial: True
 val it : unit = ()
 ```
 
-*Note that in listen mode you have to turn on features of the profiler dynamically using methods such as enableAllocationTracking this is to limit the amount of overhead on a production system when connecting*
+*Note that in listen mode you have to turn on features of the profiler dynamically using methods such as enableAllocationTracking - this is to limit the amount of overhead on a production system when connecting*
