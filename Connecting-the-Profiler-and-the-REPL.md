@@ -62,4 +62,4 @@ Received identification Mono PrivateEye v0.4.0 Process Id 3519 Commercial: True
 val it : unit = ()
 ```
 
-*Note that in listen mode you have to dynamically turn on profiler features using methods such as enableAllocationTracking - this is to limit the overhead on a production system when connecting*
+*Note that in listen mode you have to dynamically turn on profiler features using methods such as enableAllocationTracking - this is to limit the overhead on a production system when connecting.*
