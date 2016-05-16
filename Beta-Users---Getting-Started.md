@@ -7,7 +7,7 @@ To begin, run fsi and load privateeye with the following command line (or any fs
 fsi.exe --load:privateeye.fsx
 ```
 
-Next, get your profiler up and listening. In your interactive environment now type:
+Next, get your profiler up and listening. In your interactive environment type:
 
 ```
 > open PrivateEye.Bridge;;
@@ -21,7 +21,8 @@ Now you can run the application that you would like to profile. In the following
 
 `mono --profile=peye:mode=connect,startenabled bin/clusternode/EventStore.ClusterNode.exe`
 
-[Note that running the windows profiler is slightly different. iInstructions are in the release document 'windows_readme.txt']
+[Note that running the windows profiler is slightly different. Instructions are in the release document 'windows_readme.txt']
+
 Using the startenabled command line option will start the profiler with all messages turned on. To selectively turn on different message types use enableAllocationTracking() etc.
 
 Now we can try to get some information out of the system.
