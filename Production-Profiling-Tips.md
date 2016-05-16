@@ -2,11 +2,11 @@ Profiling in production is a hard learned skill. This document is meant to provi
 
 ###The Trade Offs
 
-Most of the skill in production profiling is understanding the trade off between the amount of information you are able to get versus the runtime cost of providing that information. The main goal of profiling in production is to be able to profile while the application is up and servicing requests. Turning on instrumentation will have a cost associated with it that can both reduce throughput and raise latency (often significantly).
+Most of the skill in production profiling is understanding the trade off between the amount of information you are able to get versus the runtime cost of providing that information. The main goal of profiling in production is to be able to profile while the application is up and servicing requests. Turning on instrumentation will have an  associated cost that can both reduce throughput and raise latency (often significantly).
 
-If you are on a stereotypical web application that is IO bound and servicing only a few requests per second many of these tricks may not apply to you. The performance trade off of measuring information may not be large enough that you care. If however you are on a system with more load it may be very important to you. 
+If you are on a typical web application that is IO bound and servicing only a few requests per second many of these tricks may not apply to you. The performance trade off of measuring information may not be large enough that you care. If however you are on a system with more load it may be very important to you. 
 
-A commonly asked question is how much profiling costs. It depends greatly on what you are trying to measure!
+A commonly asked question is "How much does profiling cost?" It depends greatly on what you are trying to measure!
 
 PrivateEye offers many ways of filtering information at a very fine grained level that can be used to help limit the weight of our "touch" on the production application.
 
