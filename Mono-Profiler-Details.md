@@ -30,7 +30,7 @@ There are many command line arguments for the profiler to change how it works an
 --profile=peye:arg1=value,arg2=value
 ```
 
-Some examples of common usages are further down.
+Some examples of common usage are further down.
 
 ####General
 
