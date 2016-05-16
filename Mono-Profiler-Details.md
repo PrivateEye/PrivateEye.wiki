@@ -1,6 +1,6 @@
 ##Mono Bridge Guide
 
-This document will look at the specifics of running the mono bridge including options that can be passed to the profiler. This document will not discuss overall interactions with the profiler, for that see the overview document and the F# api reference.
+This document will look at the specifics of running the mono bridge including options that can be passed to the profiler. For overall interactions with the profiler, see the Overview and the F# api reference.
 
 ###Installation on OSX/Ubuntu
 
@@ -16,7 +16,7 @@ If you are having issues with the profiler not being found you can set MONO_LOG_
 
 ###Running the profiler
 
-Unlike the windows profiler the mono profiler is much easier to configure/run, there are no special modes required for things like windows services or IIS installs. To run the profiler you simply need to place it on the mono command line.
+The mono profiler is much easier to configure/run than the windows profiler. There are no special modes required for things like windows services or IIS installs. To run the profiler simply place it on the mono command line.
 
 ```
 mono --profile=peye whatever.exe
