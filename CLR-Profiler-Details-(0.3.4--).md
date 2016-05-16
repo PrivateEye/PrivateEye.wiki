@@ -1,6 +1,6 @@
 ###Installation
 
-Download the package and unzip it locally. In the package there are two scripts (launchapp64.cmd and launchapp32.cmd). You can use either of these scripts to load the profiler with an executable.
+Download the installation package and unzip it locally. In the package there are two scripts (launchapp64.cmd and launchapp32.cmd). You can use either of these scripts to load the profiler with an executable.
 
 Alternatively you can do yourself what these scripts do. In windows the setting of a profiler is handled through environment variables. The scripts simply set these environment variables for you.
 
@@ -26,7 +26,7 @@ set COR_PROFILER_PATH=%~dp0Win32\PrivateEye.Profiler.dll
 
 The CLR profiler uses a yml file to load its configuration settings. By default the profiler will use the profiler.yml file that exists alongside the profiler DLL. You can use the environment variable PRIVATEEYE_PROFILER_CONFIG to point to a different config file e.g.
 
-    `set PRIVATEEYE_PROFILER_CONFIG=c:\my_path\my_custom.yml`
+    set PRIVATEEYE_PROFILER_CONFIG=c:\my_path\my_custom.yml
 
 The default supplied configuration is below. If you use your own configuration file you may omit entries, as defaults (described) are available for all top-level entries.
 
