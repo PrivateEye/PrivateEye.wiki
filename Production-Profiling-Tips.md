@@ -12,7 +12,7 @@ PrivateEye offers many ways of filtering information at a very fine grained leve
 
 ###Filter Everything
 
-By default when you run PrivateEye in production it will turn off all tracking. Some things are normally very inexpensive to turn on, others are more expensive and you should be very careful with. In general, the order in terms of associated costs are:
+By default when you run PrivateEye in production it will turn off all tracking. Some things are normally very inexpensive to turn on, others are more expensive and you should be very careful. In general, the order in terms of associated costs are:
 
 MethodTracking
 AllocationTracking
