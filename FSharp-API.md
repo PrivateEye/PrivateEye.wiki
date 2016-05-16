@@ -1,6 +1,7 @@
 # Private Eye F# API
 
 The easiest way to see what various methods do is to look at privateeye.fsx 
+
 Here we enumerate the methods and explain what each does.
 
 ## Utility Methods
