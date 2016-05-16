@@ -1,5 +1,5 @@
 
-While the query model in memory allowing you to execute common queries against the profiling session is useful there will arise times where you want to see something that is not provided in the profiling session model. There are also many cases where you are interested in a series of things happening not just a flat model of what happened. For both of these reasons PrivateEye also provides a reactive model provided via observables.
+While the query model in memory allowing you to execute common queries against the profiling session is useful, there will be times you want to see something not provided in the profiling session model. There are also many cases where you are interested in a series of things happening not just a flat model of what happened. For both of these reasons PrivateEye also provides a reactive model provided via observables.
 
 To start let's connect an application to our REPL instance.
 
@@ -22,7 +22,7 @@ val it : System.IDisposable =
   Microsoft.FSharp.Core.CompilerServices.RuntimeHelpers+CreateEvent@790-1[System.EventHandler`1[PrivateEye.Bridge.profilersession.GCCompletedEventArgs],PrivateEye.Bridge.profilersession.GCCompletedEventArgs]
 ```
 
-After setting up this observable we will now get realtime output as garbage collections occur in the process we are connected to. Note that using printf into your console for things that happen frequently is probably a bad idea as your console quickly becomes useless!
+After setting up this observable we will now get real-time output as garbage collections occur in the process we are connected to. [Note that using printf into your console for things that happen frequently is probably a bad idea as your console quickly becomes useless!]
 
 ```code
 GC occurred gen 0 time 11.463800
@@ -37,7 +37,7 @@ GC occurred gen 0 time 13.252300
 GC occurred gen 0 time 4.938100
 ```
 
-Here we are just writing to the console but we could just as easily be updating an in memory model, taking a histogram, updating a dashboard, or even updating a live chart using the same technique. Note that when using record/replay you can replay multiple times, the observables will be called on every replay. This allows you to deterministically replay a given session many times while making changes to your observables.
+Here we are writing to the console but we could just as easily be updating an in-memory model, taking a histogram, updating a dashboard, or even updating a live chart using the same technique. Note that when using record/replay you can replay multiple times, and the observables will be called on every replay. This allows you to deterministically replay a given session many times while making changes to your observables.
 
 There are many observables available in PrivateEye. Here is the full list, see the API guide for more information on the parameters that get passed on invocation.
 
@@ -132,20 +132,20 @@ Returns an observable for when a method is left (affected by filtering)
 
 Property | Description
 ------------ | -------------
-Method|A MethodInnformation of the called method
+Method|A MethodInformation of the called method
 Time|The time the call
 CallId|A unique identifier representing this instance of the call
 
 ### onMethodCalled()
 
-Returns an observable representing when a method is called. This observable is triggered on the leave of a method and includes the duration of the method call.
+Returns an observable representing when a method is called. This observable is triggered on leaving a method and includes the duration of the method call.
 
 
 #### Argument MethodCalledEventArgs
 
 Property | Description
 ------------ | -------------
-Memthod|A MethodInnformation of the called method
+Method|A MethodInformation of the called method
 Time|The time the call
 TimeIn|The duration of the call
 TimeSpan|A TimeSpan representing the duration of the call
