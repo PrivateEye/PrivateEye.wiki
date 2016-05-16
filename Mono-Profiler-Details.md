@@ -1,6 +1,6 @@
 ##Mono Bridge Guide
 
-This document will look at the specifics of running the mono bridge including options that can be passed to the profiler. For overall interactions with the profiler, see the Overview and the F# api reference.
+This document has specifics of running the mono bridge, including options that can be passed to the profiler. For overall interactions with the profiler, see the Overview and the F# api reference.
 
 ###Installation on OSX/Ubuntu
 
