@@ -23,7 +23,7 @@ Now you can run the application that you would like to profile. In the following
 
 [Note that running the windows profiler is slightly different. Instructions are in the release document 'windows_readme.txt']
 
-Using the startenabled command line option will start the profiler with all messages turned on. To selectively turn on different message types use enableAllocationTracking() etc.
+Using the `startenabled` command line option will start the profiler with all messages turned on. To selectively turn on different message types use enableAllocationTracking() etc.
 
 Now we can try to get some information out of the system.
 
