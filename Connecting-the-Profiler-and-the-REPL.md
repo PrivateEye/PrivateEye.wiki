@@ -27,7 +27,7 @@ In your REPL you will see that the connection has been made.
 Received identification Mono PrivateEye v0.4.0 Process Id 3005 Commercial: False
 ```
 
-You can also specify custom ports/addresses to both the back end and the profiler itself. For profilers see the options section of the Profiler Details document for the profiler you are using as the varying profilers have different ways of expressing options.
+You can also specify custom ports/addresses to both the back end and the profiler itself. See the options section of the Profiler Details document for the profiler you are using, as the varying profilers have different ways of expressing options.
 
 For the back end there is a method startListeningOn(IPEndPoint) that you can use to tell the back end to listen on a given interface/port. You would then connect the profiler to this custom address
 
@@ -62,4 +62,4 @@ Received identification Mono PrivateEye v0.4.0 Process Id 3519 Commercial: True
 val it : unit = ()
 ```
 
-*Note that in listen mode you have to turn on features of the profiler dynamically using methods such as enableAllocationTracking - this is to limit the amount of overhead on a production system when connecting*
+*Note that in listen mode you have to dynamically turn on profiler features using methods such as enableAllocationTracking - this is to limit the amount of overhead on a production system when connecting*
