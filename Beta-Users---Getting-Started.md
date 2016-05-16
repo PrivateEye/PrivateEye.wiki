@@ -7,7 +7,7 @@ To begin, run fsi and load privateeye with the following command line (or any fs
 fsi.exe --load:privateeye.fsx
 ```
 
-Next, get your profiler up and listening. In your interactive environment type:
+Next, get your profiler up and listening. In your interactive environment, type:
 
 ```
 > open PrivateEye.Bridge;;
