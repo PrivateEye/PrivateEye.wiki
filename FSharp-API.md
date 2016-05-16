@@ -72,7 +72,7 @@ Adds an include filter dynamically to the connected profiler instance. The strin
 
 ### removeIncludeFilter(x : string) 
 
-Removes an include filter dynamically to the connected profiler instance. The string supports regexps.
+Removes an include filter dynamically fron the connected profiler instance. The string supports regexps.
 
 ### addExcludeFilter(x : string) 
 
@@ -80,7 +80,7 @@ Adds an exclude filter dynamically to the connected profiler instance. The strin
 
 ### removeExcludeFilter(x : string) 
 
-Removes an exclude filter dynamically to the connected profiler instance. The string supports regexps.
+Removes an exclude filter dynamically from the connected profiler instance. The string supports regexps.
 
 ### enableGCTracking() 
 
