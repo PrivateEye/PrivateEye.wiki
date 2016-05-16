@@ -78,7 +78,7 @@ val it : seq<profilersession.MethodInformation> =
 ---------------------------------------------------------------------------------------------------------
 ```
 
-However, it is important to remember that this is not the core of what PrivateEye is all about. Without adding the pretty printers, this command would just come back as a seq&lt;MethodInformation&gt;. This sequence can be passed to any F# code that you can imagine and this code can do anything with the data. As an example, consider piping this information off to fsCharts and building some charts with the information. You are a hacker, go hack.
+However, it is important to remember that this is not the core of what PrivateEye is all about. Without adding the pretty printers, this command would just come back as a seq&lt;MethodInformation&gt;. This sequence can be passed to any F# code that you can imagine and that code can do anything with the data. As an example, consider piping this information off to fsCharts and building some charts with the information. You are a hacker, go hack.
 
 The PrivateEye repository on github is intended to be a place where custom .fsx on top of PrivateEye can be shared. For example, if I built a series of nice charts on top I could submit my .fsx here in order to share it with other users. The possibilities of what can be done are astounding, especially with the observables that are exposed!
 
