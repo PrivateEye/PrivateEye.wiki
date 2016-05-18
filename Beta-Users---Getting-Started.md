@@ -17,7 +17,7 @@ Segments count: 1, buffers count: 16, should be when full: 16
 val it : unit = ()
 ```
 
-Now you can run the application that you would like to profile. In the following case I will use mono, to start a ready made example application, EventStore. You could choose a different application.
+Now you can run the application that you would like to profile. In the following case I will use mono to start a ready made example application, EventStore. You could choose a different application.
 
 `mono --profile=peye:mode=connect,startenabled bin/clusternode/EventStore.ClusterNode.exe`
 
