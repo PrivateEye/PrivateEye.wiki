@@ -2,6 +2,7 @@
 **Getting started**
 
 To begin, run fsi and load privateeye with the following command line.
+
 [or use any fsharp interactive instance, sublime etc]
 
 ```
