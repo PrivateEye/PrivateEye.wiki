@@ -21,7 +21,9 @@ val it : unit = ()
 
 Now you can run the application that you would like to profile. In the following case I will use mono to start a ready made example application, EventStore. You could choose a different application.
 
-`mono --profile=peye:mode=connect,startenabled bin/clusternode/EventStore.ClusterNode.exe`
+```
+mono --profile=peye:mode=connect,startenabled bin/clusternode/EventStore.ClusterNode.exe`
+```
 
 [Note that running the windows profiler is slightly different. Instructions are in the release document 'windows_readme.txt']
 
