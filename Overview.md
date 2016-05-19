@@ -1,6 +1,6 @@
 ###Overview
 
-PrivateEye is a code based profiling system. It is convenient to run it within a F# REPL but can be used in any .NET environment (as an example you can use it from within LinqPad or directly from C# code). Internally the code that you interact with is just a C# library (with F# wrappers around it). 
+PrivateEye is a code based profiling system. It is convenient to run it within an F# REPL but can be used in any .NET environment (as an example you can use it from within LinqPad or directly from C# code). Internally the code that you interact with is just a C# library (with F# wrappers around it). 
 
 *Example Session*
 ```
@@ -78,17 +78,17 @@ val it : seq<profilersession.MethodInformation> =
 ---------------------------------------------------------------------------------------------------------
 ```
 
-However, it's important to remember that this is not the core of what PrivateEye is all about. Without adding the pretty printers, this command would just come back as a seq&lt;MethodInformation&gt;. This sequence can be passed to any F# code that you can imagine and that code can do anything with the data. As an example, consider piping this information off to fsCharts and building some charts with the information. You are a hacker, go hack.
+However, this is not the core of what PrivateEye is all about. Without adding the pretty printers, this command would just come back as a seq&lt;MethodInformation&gt;. This sequence can be passed to any F# code you can imagine, and that code can do anything with the data. As an example, consider piping this information off to fsCharts and building some charts with the information. You are a hacker, go hack.
 
-The PrivateEye repository on github is intended to be a place where custom .fsx on top of PrivateEye can be shared. For example, if I built a series of nice charts on top I could submit my .fsx here in order to share it with other users. The possibilities of what can be done are astounding, especially with the observables that are exposed!
+The PrivateEye repository on github is intended to be a place where custom .fsx on top of PrivateEye can be shared. For example, if I built a series of nice charts on top I could submit my .fsx here in order to share it with other users. The possibilities of what can be done are astounding, especially with the exposed observables!
 
 
 ###Modes of Operation
 
-PrivateEye currently supports two distinct modes of operation. The first, where the profiler connects to the REPL, is typically a developer profiling code in a development environment. The second, where the profiler listens, is focused on production profiling.
+PrivateEye currently supports two distinct modes of operation. In the first, the profiler connects to the REPL, and is typically a developer profiling code in a development environment. The second, where the profiler listens, is focused on production profiling.
 
 ####Developer Profiling
-PrivateEye is a full featured profiler for profiling code in development. All of the behaviours you would typically expect from a profiler are supported 
+PrivateEye is a full featured profiler for profiling code in development. It supports all the behaviours you would typically expect from a profiler
 
 * Method Call Tracking
 * Method Call Timing
@@ -101,10 +101,10 @@ PrivateEye is a full featured profiler for profiling code in development. All of
 All of this is exposed through a code based interface of a standard in-memory model or observables within the .NET/F# API.
 
 ####Production Profiling
-PrivateEye is also a production profiling system. Have you ever had a production issue that would only show up intermittently and only in production? This is the use case we are aiming for. In this mode PrivateEye will stay dormant (doing only small amounts of work) until someone connects to the production instance to start profiling the production instance. At the time of writing the cost for most applications to have the profiler running is < 5%.
+PrivateEye is also a production profiling system. Have you ever had a production issue that only shows up intermittently and only in production? This is the use case we are aiming at. In this mode PrivateEye will stay dormant (doing only small amounts of work) until someone connects to the production instance to start profiling the production instance. At the time of writing the cost for most applications to have the profiler running is < 5%.
 
-Once an issue is occurring or there is a deep question on the runtime a developer can connect to the production instance and start selectively turning on functionality they are interested in at a fine grained level. As an example, if too much garbage collection is happening on the server you could turn on allocation monitoring which will start sending fine grained information about all the allocations happening in the runtime.
+Once an issue is occurring or there is a deep question on the runtime a developer can connect to the production instance and selectively turn on functionality they are interested in at a fine grained level. As an example, if too much garbage collection is happening on the server you could turn on allocation monitoring, which will start sending fine grained information about all the allocations happening in the runtime.
 
-Perhaps something is running slowly, a common case here might be when Repository.Save talks to a database. You can change filters to enable tracking only this one method, then pipe the observable to hdrHistogram to get a histogram for this method - minimally affecting the production environment, and without needing to add explicit measurements and redeploy to production.
+Or perhaps something is running slowly, a common case here might be when Repository.Save talks to a database. You can change filters to enable tracking only this one method, then pipe the observable to hdrHistogram to get a histogram for this method - minimally affecting the production environment, and without needing to add explicit measurements and redeploy to production.
 
 Another mode of operation is to take samples instead of tracking everything. For example, set samplems to 100ms. What this means is that if a method gets called 100,000 times/second at most 1 sample/100ms will be taken. This is extremely useful when profiling production systems as it fits well in the trade-off between amount of information vs impact on the production system you are profiling.
