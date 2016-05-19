@@ -19,7 +19,9 @@ Segments count: 1, buffers count: 16, should be when full: 16
 val it : unit = ()
 ```
 
-Now you can run the application that you would like to profile. In the following case I will use mono to start a ready made example application, EventStore. You could choose a different application.
+Now (in a separate shell view) you can run the application that you would like to profile.
+
+Here I will use mono to start up our ready made example application, EventStore. You could choose your own application.
 
 ```
 mono --profile=peye:mode=connect,startenabled bin/clusternode/EventStore.ClusterNode.exe`
@@ -27,7 +29,7 @@ mono --profile=peye:mode=connect,startenabled bin/clusternode/EventStore.Cluster
 
 [Note that running the windows profiler is slightly different. Instructions are in the release document 'windows_readme.txt']
 
-Using the `startenabled` command line option will start the profiler with all messages turned on. To selectively turn on different message types use enableAllocationTracking() etc.
+Using the `startenabled` command line option will start the profiler with all messages turned on. To selectively turn on different message types, use enableAllocationTracking() etc.
 
 Now we can try to get some information out of the system.
 
