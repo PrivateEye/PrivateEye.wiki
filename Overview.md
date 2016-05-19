@@ -1,6 +1,6 @@
 ###Overview
 
-PrivateEye is a code based profiling system. It is conveniently run within a F# REPL but can be used in any .NET environment (as an example you can use it from within LinqPad or directly from C# code). Internally the code that you interact with is just a C# library (with F# wrappers around it). 
+PrivateEye is a code based profiling system. It is convenient to run it within a F# REPL but can be used in any .NET environment (as an example you can use it from within LinqPad or directly from C# code). Internally the code that you interact with is just a C# library (with F# wrappers around it). 
 
 *Example Session*
 ```
@@ -78,7 +78,7 @@ val it : seq<profilersession.MethodInformation> =
 ---------------------------------------------------------------------------------------------------------
 ```
 
-However, it is important to remember that this is not the core of what PrivateEye is all about. Without adding the pretty printers, this command would just come back as a seq&lt;MethodInformation&gt;. This sequence can be passed to any F# code that you can imagine and that code can do anything with the data. As an example, consider piping this information off to fsCharts and building some charts with the information. You are a hacker, go hack.
+However, it's important to remember that this is not the core of what PrivateEye is all about. Without adding the pretty printers, this command would just come back as a seq&lt;MethodInformation&gt;. This sequence can be passed to any F# code that you can imagine and that code can do anything with the data. As an example, consider piping this information off to fsCharts and building some charts with the information. You are a hacker, go hack.
 
 The PrivateEye repository on github is intended to be a place where custom .fsx on top of PrivateEye can be shared. For example, if I built a series of nice charts on top I could submit my .fsx here in order to share it with other users. The possibilities of what can be done are astounding, especially with the observables that are exposed!
 
@@ -103,7 +103,7 @@ All of this is exposed through a code based interface of a standard in-memory mo
 ####Production Profiling
 PrivateEye is also a production profiling system. Have you ever had a production issue that would only show up intermittently and only in production? This is the use case we are aiming for. In this mode PrivateEye will stay dormant (doing only small amounts of work) until someone connects to the production instance to start profiling the production instance. At the time of writing the cost for most applications to have the profiler running is < 5%.
 
-Once an issue is occurring or there is a deep question on the runtime a developer can connect to the production instance and start selectively turning on functionality they are interested in at a fine grained level. As an example if too much garbage collection is happening on the server you could turn on allocation monitoring which will start sending fine grained information about all the allocations happening in the runtime.
+Once an issue is occurring or there is a deep question on the runtime a developer can connect to the production instance and start selectively turning on functionality they are interested in at a fine grained level. As an example, if too much garbage collection is happening on the server you could turn on allocation monitoring which will start sending fine grained information about all the allocations happening in the runtime.
 
 Perhaps something is running slowly, a common case here might be when Repository.Save talks to a database. You can change filters to enable tracking only this one method, then pipe the observable to hdrHistogram to get a histogram for this method - minimally affecting the production environment, and without needing to add explicit measurements and redeploy to production.
 
