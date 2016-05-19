@@ -3,7 +3,7 @@
 
 To begin, run fsi and load privateeye with the following command line.
 
-[or use any fsharp interactive instance, sublime REPL F#, etc to load privateeye]
+[or use any fsharp interactive instance, sublime REPL F#, etc to load privateeye.fsx]
 
 ```
 fsi.exe --load:privateeye.fsx
