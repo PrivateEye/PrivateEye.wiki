@@ -48,9 +48,9 @@ When you've finished you can quit the profiler
 `#quit;;`  
 
 ----------  
-<a id="notes">
+<p id="notes"></p>
 ### Notes
-</a>
+
 1. If using the F# REPL in Sublime, load the profiler:  
 `#load "privateeye.fsx"`  
 2. You may need to edit path details in runfsi.cmd and other scripts, e.g. 
