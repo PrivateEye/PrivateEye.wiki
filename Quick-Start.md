@@ -2,7 +2,7 @@
 
 
 #### Pre-requisites  
-An [F#](http://fsharp.org/ "Fsharp") interactive editor (e.g. fsi or fsharpi) [1](/#notes)  
+An [F#](http://fsharp.org/ "Fsharp") interactive editor (e.g. fsi or fsharpi) [1](#notes)  
 Download and extract the [PrivateEye](http://www.privateeye.io/ "http://www.privateeye.io/") package for your O/S  
   
 Open the following shell (command) sessions in the extracted folder.
@@ -10,27 +10,27 @@ Open the following shell (command) sessions in the extracted folder.
 ----------
 
 ### Windows	
-:mag:
-* In the first session, start F# and load the .fsx profiler  
-`runfsi.cmd`    [2](/#notes)  
+
+* In the first session, start F# and load the .fsx profiler  :mag:  
+`runfsi.cmd`    [2](#notes)  
 
         ...
         > open PrivateEye.Bridge;;  
         > addFsiPrinters();;  
         > Profiler.StartListening();;  
-:runner:
-* In the second session, run the sample hello_world application  
+
+* In the second session, run the sample hello_world application  :runner:  
 `launchapp_anycpu hello_world.exe`
 			
 
 ### Apple or Linux
-:mag:
-* In the first session, install the Profiler  
+
+* In the first session, install the Profiler  :mag:  
 `sudo ./package_install_profiler.sh`  
    Start F# and listen  
 `./package_start_fsi_and_listen.sh`  
-:runner:
-* In the second session, run the sample application  
+
+* In the second session, run the sample application  :runner:  
 `./run_sample_app.sh`  
 
 
