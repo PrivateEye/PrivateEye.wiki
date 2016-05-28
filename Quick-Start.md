@@ -2,7 +2,7 @@
 
 
 #### Pre-requisites  
-An [F#](http://fsharp.org/ "Fsharp") interactive editor (e.g. fsi or fsharpi) [1](#A1)  
+An [F#](http://fsharp.org/ "Fsharp") interactive editor (e.g. fsi or fsharpi) [1](#notes)  
 Download and extract the [PrivateEye](http://www.privateeye.io/ "http://www.privateeye.io/") package for your O/S  
   
 Open the following shell (command) sessions in the extracted folder.
@@ -12,7 +12,7 @@ Open the following shell (command) sessions in the extracted folder.
 ### Windows	
 
 * In the first session, start F# and load the .fsx profiler  :mag:  
-`runfsi.cmd`    [2](#A2)  
+`runfsi.cmd`    [2](#notes)  
 
         ...
         > open PrivateEye.Bridge;;  
@@ -50,7 +50,9 @@ When you've finished you can quit the profiler
 ----------  
 ### Notes
 
-<a id="A1">1.</a> If using the F# REPL in Sublime, load the profiler:  
+<a id="notes" href="#">^</a>
+
+1. If using the F# REPL in Sublime, load the profiler:  
 `#load "privateeye.fsx"`  
-<a id="A2">2.</a> You may need to edit path details in runfsi.cmd and other scripts, e.g. 
+2. You may need to edit path details in runfsi.cmd and other scripts, e.g. 
 `"%ProgramFiles(x86)%\Microsoft SDKs\F#\4.0\Framework\v4.0\FsiAnyCPU.exe" --load:privateeye.fsx`  
