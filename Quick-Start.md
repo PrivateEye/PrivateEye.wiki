@@ -2,7 +2,7 @@
 
 
 #### Pre-requisites  
-An [F#](http://fsharp.org/ "Fsharp") interactive editor (e.g. fsi or fsharpi) [1](notes)  
+An [F#](http://fsharp.org/ "Fsharp") interactive editor (e.g. fsi or fsharpi) [1](#notes)  
 Download and extract the [PrivateEye](http://www.privateeye.io/ "http://www.privateeye.io/") package for your O/S  
   
 Open the following shell (command) sessions in the extracted folder.
@@ -12,7 +12,7 @@ Open the following shell (command) sessions in the extracted folder.
 ### Windows	
 
 * In the first session, start F# and load the .fsx profiler  
-`runfsi.cmd`    [2](notes)  
+`runfsi.cmd`    [2](#notes)  
 
         ...
         > open PrivateEye.Bridge;;  
