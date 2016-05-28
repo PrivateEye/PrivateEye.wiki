@@ -50,7 +50,7 @@ When you've finished you can quit the profiler
 ----------  
 ### Notes
 
-<a id="A1">1.</a> If using the F# REPL in Sublime, load the profiler:  
+[A1]:# "1" If using the F# REPL in Sublime, load the profiler:  
 `#load "privateeye.fsx"`  
 <a id="A2">2.</a2> You may need to edit path details in runfsi.cmd and other scripts, e.g. 
 `"%ProgramFiles(x86)%\Microsoft SDKs\F#\4.0\Framework\v4.0\FsiAnyCPU.exe" --load:privateeye.fsx`  
