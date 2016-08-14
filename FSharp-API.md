@@ -56,6 +56,10 @@ Begins listening on the default IP/Port (127.0.0.1:4444) for incoming connection
 
 Begins listening on the IP/Port provided in the endpoint for incoming connections.
 
+### disconnect()
+
+Disconnects the connected session (either from connectTo or via listen)
+
 ### profilerStats()
 
 Returns statistics on the profiler including how many messages and of what type have been processed.
@@ -116,6 +120,14 @@ Disables tracking of Exception events on the connected profiler instance.
 
 
 ## Queries
+
+###threads()
+
+Returns the current running threads in the process.
+
+###dumpThreads()
+
+Dumps current threads and their stack traces.
 
 ###mostCalledMethods() : seq<MethodInformation>
 
