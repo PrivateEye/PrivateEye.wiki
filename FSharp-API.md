@@ -129,6 +129,10 @@ Returns the current running threads in the process.
 
 Dumps current threads and their stack traces.
 
+###dumpThread(threadId : uint64)
+
+Dumps thread by id and its stack trace
+
 ###mostCalledMethods() : seq<MethodInformation>
 
 Returns methods sorted by how many times they have been called.
