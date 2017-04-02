@@ -1,6 +1,6 @@
 Profiling in production is a hard learned skill. This document is meant to provide some tips and strategies to help you in becoming better at production profiling.
 
-###The Trade Offs
+### The Trade Offs
 
 Most of the skill in production profiling is understanding the trade off between the amount of information you are able to get versus the runtime cost of providing that information. The main goal of profiling in production is to be able to profile while the application is up and servicing requests. Turning on instrumentation will have an  associated cost that can both reduce throughput and raise latency (often significantly).
 
@@ -10,7 +10,7 @@ A commonly asked question is "How much does profiling cost?" It depends greatly 
 
 PrivateEye offers many ways of filtering information at a very fine-grained level that can be used to help limit the weight of our "touch" on the production application.
 
-###Filter Everything
+### Filter Everything
 
 By default when you run PrivateEye in production it will turn off all tracking. Some things are normally very inexpensive to turn on, others are more expensive and you should be very careful. In general, the order in terms of associated costs are:
 
@@ -21,11 +21,11 @@ GCTracking
 
 Both ExceptionTracking and GCTracking can be enabled on most environments with low overhead. AllocationTracking is normally orders of magnitude heavier (without filters) and MethodTracking is likely one to two orders of magnitude above AllocationTracking. Remember when turning things on/off that it will do exactly as you said.
 
-###Measure First
+### Measure First
 
 It is recommended to always measure in a controlled environment first to get a rough idea of how turning on certain settings may affect your production environment. Every production environment is different and every application has different needs. There is no way to know up front how things may affect your given scenario, much better to have experimented in a lab environment with simulated load than to have angry customers!
 
-###Method Filtering
+### Method Filtering
 
 The tracking of method invocations is the heaviest metric to turn on as this requires two messages for every method call. Often the IO associated with tracking a call is far heavier than the call itself. A naive example of this can be seen in the difference between calling a getter and tracking that the getter was called.
 
@@ -37,7 +37,7 @@ There are also hard filters in the CLR profiler. If you set a hard filter the pe
 
 In the mono profiler, there is a hard filter 'nogettersetters', which will disable all tracking on getter and setter methods in an optimized way. Note that once you turn on this type of hard filter you cannot turn it off at runtime.
 
-###Method Sampling
+### Method Sampling
 
 While filters can help change the number of overall methods to track, they cannot help you in the case that you have a method you would like to track but it is called very often. Imagine the case of a method I want to track that is being called 100,000 times/second. Tracking all 100,000 calls will be fairly heavy. In this case there is also the ability to dynamically sample invocations of the method.
 
@@ -45,7 +45,7 @@ You can use the samplems parameter to control the behaviour around this. What sa
 
 It is important to note the difference between method sampling and stack snapshotting. Stack snapshotting gives you statistical information about the stack only. Method sampling simply does not track every single call, but when it does track a call it gives you perfect information about that call.
 
-###Analyze Later
+### Analyze Later
 
 One common method to reduce the overhead on the production application is to not analyze the results live as they are occurring. Instead consider using StartRecording then later playback the session in a controlled way. Having the client process information coming from the profiler is obviously more costly than simply recording it. This helps keep buffers clear on both sides, avoiding any kind of blocking. Later you can replay the session in your REPL using Replay.
 
