@@ -1,4 +1,4 @@
-###Installation
+### Installation
 
 Download the installation package and unzip it locally. In the package there are two scripts (launchapp64.cmd and launchapp32.cmd). You can use either of these scripts to load the profiler with an executable.
 
@@ -24,9 +24,9 @@ set PRIVATEEYE_PROFILER_MODE=0
 set PRIVATEEYE_PROFILER_PORT=4444
 ```
 
-###Profiling a Windows Service
-###Profiling an IIS Application
-###Arguments
+### Profiling a Windows Service
+### Profiling an IIS Application
+### Arguments
 
 
 
