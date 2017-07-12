@@ -1,4 +1,4 @@
-###Overview
+### Overview
 
 PrivateEye is a code based profiling system. It is convenient to run it within an F# REPL but can be used in any .NET environment (as an example you can use it from within LinqPad or directly from C# code). Internally the code that you interact with is just a C# library (with F# wrappers around it). 
 
@@ -44,7 +44,7 @@ Allocated By:
 --------------------------------------------------------------------------------
 ```
 
-###What is the Vision Behind PrivateEye
+### What is the Vision Behind PrivateEye
 
 PrivateEye comes with some very useful command line helpers for the F# REPL accessed by calling addFsiPrinters() that produce output such as :
 
@@ -83,11 +83,11 @@ However, this is not the core of what PrivateEye is all about. Without adding th
 The PrivateEye repository on github is intended to be a place where custom .fsx on top of PrivateEye can be shared. For example, if I built a series of nice charts on top I could submit my .fsx here in order to share it with other users. The possibilities of what can be done are astounding, especially with the exposed observables!
 
 
-###Modes of Operation
+### Modes of Operation
 
 PrivateEye currently supports two distinct modes of operation. In the first, the profiler connects to the REPL, and is typically a developer profiling code in a development environment. The second, where the profiler listens, is focused on production profiling.
 
-####Developer Profiling
+#### Developer Profiling
 PrivateEye is a full featured profiler for profiling code in development. It supports all the behaviours you would typically expect from a profiler
 
 * Method Call Tracking
@@ -100,7 +100,7 @@ PrivateEye is a full featured profiler for profiling code in development. It sup
 
 All of this is exposed through a code based interface of a standard in-memory model or observables within the .NET/F# API.
 
-####Production Profiling
+#### Production Profiling
 PrivateEye is also a production profiling system. Have you ever had a production issue that only shows up intermittently and only in production? This is the use case we are aiming at. In this mode PrivateEye will stay dormant (doing only small amounts of work) until someone connects to the production instance to start profiling the production instance. At the time of writing the cost for most applications to have the profiler running is < 5%.
 
 Once an issue is occurring or there is a deep question on the runtime a developer can connect to the production instance and selectively turn on functionality they are interested in at a fine grained level. As an example, if too much garbage collection is happening on the server you could turn on allocation monitoring, which will start sending fine grained information about all the allocations happening in the runtime.
