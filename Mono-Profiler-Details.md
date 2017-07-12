@@ -1,8 +1,8 @@
-##Mono Bridge Guide
+## Mono Bridge Guide
 
 This document has specifics of running the mono bridge, including options that can be passed to the profiler. For overall interactions with the profiler, see the Overview and the F# api reference.
 
-###Installation on OSX/Ubuntu
+### Installation on OSX/Ubuntu
 
 To install the profiler you can run
 
@@ -14,7 +14,7 @@ This script will copy the profiler binary to /usr/local/lib. You can also copy t
 
 If you are having issues with the profiler not being found you can set MONO_LOG_LEVEL=debug and mono will print information on load showing where it is attempting to load the profiler from.
 
-###Running the profiler
+### Running the profiler
 
 The mono profiler is much easier to configure/run than the windows profiler. There are no special modes required for things like windows services or IIS installs. To run the profiler simply place it on the mono command line.
 
@@ -22,7 +22,7 @@ The mono profiler is much easier to configure/run than the windows profiler. The
 mono --profile=peye whatever.exe
 ```
 
-###Command Arguments
+### Command Arguments
 
 There are many command line arguments for the profiler to change how it works and there are many ways you can trade off a bit of information for more a faster execution. All of the arguments for the profiler are just passed on the command line, in the form:
 
@@ -32,7 +32,7 @@ There are many command line arguments for the profiler to change how it works an
 
 Some examples of common usage are further down.
 
-####General
+#### General
 
 Argument | Description
 ------------ | -------------
@@ -45,7 +45,7 @@ exclude=[Ex/Ex/Ex] | Things to exclude from profiling (note the '/' separator). 
 include=[In/In/In] | Things to include in profiling (note the '/' separator). Mono will exclude everything that starts with Mono
 what | Return the effective settings and exit.
 
-####Communications
+#### Communications
 
 Argument | Description
 ------------ | -------------
@@ -53,7 +53,7 @@ mode=[MODE] | Whether the profiler should listen or connect MODE=connect,listen.
 ip=[IP] | IP to connect to / listen on
 port=[NUM] | Port to connect to / listen on
 
-####Enabling at startup
+#### Enabling at startup
 
 Argument | Description
 ------------ | -------------
@@ -63,7 +63,7 @@ gcenabled | Marks gc tracking to be on from start
 mtenabled | Marks method tracking to be on from start
 excenabled | Marks exception tracking to be on from start
 	
-####Debug
+#### Debug
 
 Argument | Description
 ------------ | -------------
@@ -72,7 +72,7 @@ debugallocs | Debugs allocations
 debugenterleave | Debugs method enter/leave
 
 
-###Examples
+### Examples
 
 *Run profiler and figure out what the effective config is*
 
