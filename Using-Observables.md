@@ -1,5 +1,5 @@
 
-While is useful to execute common queries against the profiling session using the query model in memory, there will be times you want to see something not provided in the profiling session model. There are also many cases where you are interested in a series of things happening, not just a flat model of what happened. For both of these reasons PrivateEye also provides a reactive model provided via observables.
+While it is useful to execute common queries against the profiling session using the query model in memory, there will be times you want to see something not provided in the profiling session model. There are also many cases where you are interested in a series of things happening, not just a flat model of what happened. For both of these reasons PrivateEye also provides a reactive model provided via observables.
 
 To start let's connect an application to our REPL instance.
 
